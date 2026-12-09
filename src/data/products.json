@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Sonnenfaden",
+    "price": 28,
+    "description": "Verstellbares Armband aus Baumwolle in Sandfarben.",
+    "imagePath": "https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=85",
+    "category": "Armbänder"
+  },
+  {
+    "name": "Meeresrauschen",
+    "price": 46,
+    "description": "Makramee-Kette mit natürlichem Steinanhänger.",
+    "imagePath": "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=85",
+    "category": "Ketten"
+  },
+  {
+    "name": "Kleine Welle",
+    "price": 32,
+    "description": "Leichte Ohrringe aus Bio-Baumwolle.",
+    "imagePath": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=85",
+    "category": "Ohrringe"
+  },
+  {
+    "name": "Wurzelwerk",
+    "price": 34,
+    "description": "Handgeknüpftes Armband in Oliv mit Messingdetails.",
+    "imagePath": "https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=900&q=85",
+    "category": "Armbänder"
+  },
+  {
+    "name": "Libellenzauber",
+    "price": 25,
+    "description": "Handgeknüpfte Libellen-Ohrringe in Türkis und Mauve mit hellen Perlen und goldfarbenen Ohrhaken.",
+    "imagePath": "/images/products/libellenzauber.jpg",
+    "category": "Ohrringe"
+  }
+]
