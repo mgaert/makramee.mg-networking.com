@@ -1,5 +1,3 @@
-// Vite handles this stylesheet import at build time.
-// @ts-expect-error CSS modules are provided by the bundler, not TypeScript.
 import './style.css';
 import productData from './data/products.json';
 
