@@ -1,8 +1,12 @@
 # Michaels Makramee-Atelier
 
-Ein responsiver Shop-Entwurf für handgeknüpften Schmuck, gestaltet mit der klaren navy-blauen Farbwelt des CV-Projekts.
+A responsive shop design for hand-knotted jewelry, styled with the clean navy-blue color palette of the CV project.
 
-## Lokal starten
+## License
+
+All rights reserved. Use of the project is not permitted without prior written consent. See the [license](./LICENSE) for details.
+
+## Local development
 
 ```bash
 npm install
@@ -17,25 +21,25 @@ npm run build
 
 ## GitHub Pages
 
-Unter **Settings → Pages → Build and deployment** die Quelle **GitHub Actions** auswählen. Nach einem Push auf `master` wird die Website automatisch erstellt und veröffentlicht. Der Workflow kann auch manuell über den Actions-Tab gestartet werden.
+Under **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source. The website is automatically built and published after a push to `master`. The workflow can also be started manually from the Actions tab.
 
-Die aktuelle Konfiguration erwartet die Veröffentlichung im Wurzelverzeichnis einer Domain, beispielsweise über eine in GitHub Pages konfigurierte eigene Domain. Für eine Projekt-URL wie `https://<name>.github.io/<repository>/` müssen die Vite-Basis und die absoluten Bildpfade angepasst werden.
+The current configuration expects deployment at the root of a domain, for example using a custom domain configured in GitHub Pages. For a project URL such as `https://<name>.github.io/<repository>/`, the Vite base path and absolute image paths must be adjusted.
 
-## Vor einer Veröffentlichung
+## Before publishing
 
-- Produkte in `src/data/products.json` pflegen. Pro Eintrag gibt es Name, Preis, Beschreibung und Bildpfad. Die Kategorie ist optional und erzeugt automatisch einen passenden Filter.
-- Für lokale Bilder den Bildpfad relativ zum `public/`-Ordner angeben, zum Beispiel `/images/sonnenfaden.webp`; HTTPS-Bild-URLs funktionieren ebenfalls.
+- Maintain products in `src/data/products.json`. Each entry has a name, price, description, and image path. The category is optional and automatically creates a corresponding filter.
+- For local images, specify the image path relative to the `public/` directory, for example `/images/sonnenfaden.webp`; HTTPS image URLs also work.
 
-Beispiel:
+Example:
 
 ```json
 {
   "name": "Sonnenfaden",
   "price": 28,
-  "description": "Verstellbares Armband aus Baumwolle in Sandfarben.",
+  "description": "Adjustable cotton bracelet in sand color.",
   "imagePath": "/images/sonnenfaden.webp",
-  "category": "Armbänder"
+  "category": "Bracelets"
 }
 ```
-- Die Beispielbilder werden von Unsplash geladen; für den Live-Shop eigene, freigegebene Produktfotos einbinden.
-- Warenkorb-Anfragen und Newsletter sind Frontend-Demos. Vor dem Einsatz eine echte Bestell-/Zahlungslösung, Newsletter-Verarbeitung, Kontaktadresse sowie Impressum und Datenschutzhinweise ergänzen.
+- The example images are loaded from Unsplash; use your own authorized product photos for the live shop.
+- Cart inquiries and the newsletter are front-end demos. Before use, add a real ordering and payment solution, newsletter processing, a contact address, legal notice, and privacy information.
