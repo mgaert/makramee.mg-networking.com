@@ -42,4 +42,5 @@ Example:
 }
 ```
 - The example images are loaded from Unsplash; use your own authorized product photos for the live shop.
-- Cart inquiries and the newsletter are front-end demos. Before use, add a real ordering and payment solution, newsletter processing, a contact address, legal notice, and privacy information.
+- Product purchase links open the corresponding Etsy listings. Add an `etsyUrl` to each product in `src/data/products.json`; the Etsy shop link is configured in `src/main.ts`. Keep listing details and availability up to date on Etsy.
+- The imprint is in `public/impressum.html` and the privacy notice is in `public/datenschutz.html`. Keep both up to date with the site's operator, services, and data processing.

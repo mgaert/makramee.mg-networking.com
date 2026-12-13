@@ -7,6 +7,7 @@ type Product = {
   price: number;
   description: string;
   imagePath: string;
+  etsyUrl?: string;
   category?: string;
 };
 
@@ -16,6 +17,7 @@ const products: Product[] = productData.map((product, index) => ({
 }));
 const categories = [...new Set(products.flatMap((product) => product.category ? [product.category] : []))];
 const contactEmail = 'michael.gaertner@mg-networking.com';
+const etsyShopUrl = 'https://www.etsy.com/de/shop/MichaelMakramee';
 const htmlEntities: Record<string, string> = {
   '&': '&amp;',
   '<': '&lt;',
@@ -24,7 +26,6 @@ const htmlEntities: Record<string, string> = {
   "'": '&#39;',
 };
 
-const cart = new Map<number, number>();
 let activeCategory = 'Alles';
 let searchTerm = '';
 
@@ -59,7 +60,7 @@ function renderProducts(): string {
     <article class="product-card">
       <div class="product-image-wrap">
         <img class="product-image" src="${escapeHtml(product.imagePath)}" alt="${escapeHtml(product.description)}" loading="lazy" />
-        <button class="quick-add" type="button" data-add="${product.id}" aria-label="${escapeHtml(product.name)} in den Warenkorb legen">+</button>
+        ${product.etsyUrl ? `<a class="etsy-buy" href="${escapeHtml(product.etsyUrl)}" target="_blank" rel="noopener noreferrer">Auf Etsy kaufen <span aria-hidden="true">↗</span></a>` : ''}
       </div>
       <div class="product-info">
         <div>
@@ -70,63 +71,6 @@ function renderProducts(): string {
       </div>
     </article>
   `).join('');
-}
-
-function cartCount(): number {
-  return [...cart.values()].reduce((total, quantity) => total + quantity, 0);
-}
-
-function renderCartItems(): string {
-  const items = [...cart.entries()];
-  if (items.length === 0) {
-    return '<p class="cart-empty">Dein Warenkorb wartet auf ein Lieblingsstück.</p>';
-  }
-
-  return items.map(([id, quantity]) => {
-    const product = products.find((item) => item.id === id);
-    if (!product) return '';
-    return `
-      <div class="cart-item">
-        <img src="${escapeHtml(product.imagePath)}" alt="" />
-        <div class="cart-item-copy">
-          <strong>${escapeHtml(product.name)}</strong>
-          <span>${quantity} × ${euro(product.price)}</span>
-        </div>
-        <button class="remove-item" type="button" data-remove="${id}" aria-label="${escapeHtml(product.name)} entfernen">×</button>
-      </div>
-    `;
-  }).join('');
-}
-
-function renderCart(): void {
-  const items = document.querySelector<HTMLElement>('[data-cart-items]');
-  const total = document.querySelector<HTMLElement>('[data-cart-total]');
-  const checkout = document.querySelector<HTMLAnchorElement>('[data-checkout]');
-  document.querySelectorAll<HTMLElement>('[data-cart-count]').forEach((counter) => {
-    counter.textContent = String(cartCount());
-  });
-  if (items) items.innerHTML = renderCartItems();
-  if (total) {
-    const sum = [...cart.entries()].reduce((value, [id, quantity]) => {
-      const product = products.find((item) => item.id === id);
-      return value + (product ? product.price * quantity : 0);
-    }, 0);
-    total.textContent = euro(sum);
-  }
-  if (checkout) {
-    const lines = [...cart.entries()]
-      .map(([id, quantity]) => {
-        const product = products.find((item) => item.id === id);
-        return product ? `${quantity}x ${product.name} (${euro(product.price * quantity)})` : '';
-      })
-      .filter(Boolean);
-    checkout.href = lines.length > 0
-      ? `mailto:${contactEmail}?subject=${encodeURIComponent('Meine Schmuck-Anfrage')}&body=${encodeURIComponent(`Hallo! Ich interessiere mich für:\n${lines.join('\n')}\n\nBitte informiert mich zu Versand und Verfügbarkeit.`)}`
-      : '#';
-    checkout.setAttribute('aria-disabled', String(lines.length === 0));
-    checkout.tabIndex = lines.length === 0 ? -1 : 0;
-    checkout.classList.toggle('is-disabled', lines.length === 0);
-  }
 }
 
 const app = document.querySelector<HTMLDivElement>('#app');
@@ -152,10 +96,7 @@ app.innerHTML = `
         <span aria-hidden="true">⌕</span>
         <input type="search" placeholder="Suchen" aria-label="Schmuck suchen" />
       </label>
-      <button class="cart-button" type="button" data-open-cart aria-label="Warenkorb öffnen">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 4.5h2l2.2 10.1a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4l1.5-6.3H6.3M10 20a.8.8 0 1 1-1.6 0 .8.8 0 0 1 1.6 0Zm9 0a.8.8 0 1 1-1.6 0 .8.8 0 0 1 1.6 0Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>Warenkorb</span><b data-cart-count>0</b>
-      </button>
+      <a class="text-link" href="${etsyShopUrl}" target="_blank" rel="noopener noreferrer">Etsy-Shop <span aria-hidden="true">↗</span></a>
       <button class="mobile-nav-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-nav">☰</button>
     </div>
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Hauptnavigation">
@@ -224,16 +165,6 @@ app.innerHTML = `
       <p>— Ein Gedanke aus unserem Atelier</p>
     </section>
 
-    <section class="newsletter section-wrap" id="kontakt">
-      <div class="newsletter-icon" aria-hidden="true">✳</div>
-      <div><p class="eyebrow">EIN WENIG POST, VIEL LIEBE</p><h2>Post aus dem <em>Atelier.</em></h2><p>Neue Stücke, kleine Geschichten und ab und zu eine Überraschung.</p></div>
-      <form class="newsletter-form">
-        <label class="visually-hidden" for="email">Deine E-Mail-Adresse</label>
-        <input id="email" type="email" placeholder="Deine E-Mail-Adresse" required />
-        <button type="submit" class="button button-dark">Dabei sein <span aria-hidden="true">↗</span></button>
-        <p class="form-message" aria-live="polite"></p>
-      </form>
-    </section>
   </main>
 
   <footer class="site-footer">
@@ -242,17 +173,10 @@ app.innerHTML = `
       <span class="brand-name">Michaels<small>MAKRAMÉ-ATELIER</small></span>
     </a>
     <p>Mit Liebe geknüpft. Für dich gemacht. <span>♡</span></p>
-    <div class="footer-links"><a href="mailto:${contactEmail}">Kontakt</a><span>Impressum · ergänzen</span><span>Datenschutz · ergänzen</span></div>
+    <div class="footer-links"><a href="mailto:${contactEmail}">Kontakt</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></div>
     <small>© 2026 Michaels Makramee-Atelier · Alle Stücke handgemacht</small>
   </footer>
 
-  <div class="cart-backdrop" data-cart-backdrop></div>
-  <aside class="cart-panel" aria-label="Warenkorb" aria-hidden="true" data-cart-panel>
-    <div class="cart-header"><div><p class="eyebrow">DEINE AUSWAHL</p><h2>Warenkorb <span data-cart-count>0</span></h2></div><button type="button" class="cart-close" aria-label="Warenkorb schließen" data-close-cart>×</button></div>
-    <div class="cart-items" data-cart-items></div>
-    <div class="cart-footer"><div class="cart-total"><span>Zwischensumme</span><strong data-cart-total>0,00 €</strong></div><p>Versandkosten berechnen wir persönlich bei deiner Anfrage.</p><a class="button button-dark checkout-button is-disabled" data-checkout aria-disabled="true">Unverbindlich anfragen <span aria-hidden="true">↗</span></a></div>
-  </aside>
-  <div class="toast" role="status" aria-live="polite" data-toast></div>
 `;
 
 const productGrid = document.querySelector<HTMLElement>('[data-products]');
@@ -265,26 +189,7 @@ function updateProducts(): void {
 
 if (filterContainer) filterContainer.innerHTML = renderFilters();
 
-function showToast(message: string): void {
-  const toast = document.querySelector<HTMLElement>('[data-toast]');
-  if (!toast) return;
-  toast.textContent = message;
-  toast.classList.add('visible');
-  window.setTimeout(() => toast.classList.remove('visible'), 2300);
-}
-
-function toggleCart(open: boolean): void {
-  const panel = document.querySelector<HTMLElement>('[data-cart-panel]');
-  const backdrop = document.querySelector<HTMLElement>('[data-cart-backdrop]');
-  panel?.classList.toggle('open', open);
-  backdrop?.classList.toggle('visible', open);
-  panel?.setAttribute('aria-hidden', String(!open));
-  document.body.classList.toggle('cart-open', open);
-  if (open) document.querySelector<HTMLButtonElement>('[data-close-cart]')?.focus();
-}
-
 updateProducts();
-renderCart();
 
 filterContainer?.addEventListener('click', (event) => {
   const target = event.target;
@@ -305,25 +210,6 @@ searchInput?.addEventListener('input', () => {
   updateProducts();
 });
 
-productGrid?.addEventListener('click', (event) => {
-  const target = event.target;
-  if (!(target instanceof Element)) return;
-  const button = target.closest<HTMLButtonElement>('[data-add]');
-  if (!button) return;
-  const id = Number(button.dataset.add);
-  cart.set(id, (cart.get(id) ?? 0) + 1);
-  renderCart();
-  const product = products.find((item) => item.id === id);
-  if (product) showToast(`${product.name} ist im Warenkorb ♡`);
-});
-
-document.querySelector('[data-open-cart]')?.addEventListener('click', () => toggleCart(true));
-document.querySelector('[data-close-cart]')?.addEventListener('click', () => toggleCart(false));
-document.querySelector('[data-cart-backdrop]')?.addEventListener('click', () => toggleCart(false));
-document.querySelector<HTMLAnchorElement>('[data-checkout]')?.addEventListener('click', (event) => {
-  if (cartCount() === 0) event.preventDefault();
-});
-
 const mobileMenuButton = document.querySelector<HTMLButtonElement>('.mobile-nav-toggle');
 const mobileNav = document.querySelector<HTMLElement>('.mobile-nav');
 mobileMenuButton?.addEventListener('click', () => {
@@ -339,21 +225,3 @@ mobileNav?.querySelectorAll('a').forEach((link) => {
   });
 });
 
-document.querySelector('[data-cart-items]')?.addEventListener('click', (event) => {
-  const target = event.target;
-  if (!(target instanceof Element)) return;
-  const button = target.closest<HTMLButtonElement>('[data-remove]');
-  if (!button) return;
-  cart.delete(Number(button.dataset.remove));
-  renderCart();
-});
-
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') toggleCart(false);
-});
-
-document.querySelector<HTMLFormElement>('.newsletter-form')?.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const message = document.querySelector<HTMLElement>('.form-message');
-  if (message) message.textContent = 'Danke! Der Newsletter ist noch nicht angebunden – schreib uns gern direkt.';
-});
