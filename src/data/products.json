@@ -3,8 +3,16 @@
     "name": "Herzensfaden",
     "price": 29.90,
     "description": "Handgeknüpfte Herz-Ohrringe in Bordeaux und Senfgelb mit goldfarbenen Rautenanhängern und silberfarbenen Haken.",
-    "imagePath": "/images/products/herzensfaden.jpg",
+    "imagePath": "/images/products/herzensfaden.png",
     "etsyUrl": "https://www.etsy.com/de/listing/4638964864/handgemachte-makramee-ohrringe-in?sr_prefetch=1&pf_from=shop_home&ref=shop_home_active_1&logging_key=de70d72c5e7340f11710e8394deb927eb9652834%3A4638964864",
+    "category": "Ohrringe"
+  },
+  {
+    "name": "Bordeauxblatt",
+    "price": 45.00,
+    "description": "Handgeknüpfte Rauten-Ohrringe in Bordeaux mit sechs silberfarbenen Perlen und goldenem Blattanhänger pro Ohrring.",
+    "imagePath": "/images/products/bordeauxblatt.png",
+    "etsyUrl": "https://www.etsy.com/de/listing/4648473092/makramee-ohrringe-bordeauxrot-mit-perlen",
     "category": "Ohrringe"
   }
 ]
