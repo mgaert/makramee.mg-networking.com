@@ -14,5 +14,13 @@
     "imagePath": "/images/products/bordeauxblatt.png",
     "etsyUrl": "https://www.etsy.com/de/listing/4648473092/makramee-ohrringe-bordeauxrot-mit-perlen",
     "category": "Ohrringe"
-  }
+  },
+  {
+  "name": "Blue Emerald",
+  "price": 35.00,
+  "description": "Handgeknüpfte Makramee-Ohrringe in Blau aus LINHASITA Nr. 707 mit dunkelgrüner Schmuckperle und silberfarbenen Ohrhaken. Ca. 5 cm lang.",
+  "imagePath": "/images/products/blue-emerald.png",
+  "etsyUrl": "https://www.etsy.com/de/listing/4648519195/makramee-ohrringe-in-blau-mit-gruner",
+  "category": "Ohrringe"
+}
 ]
