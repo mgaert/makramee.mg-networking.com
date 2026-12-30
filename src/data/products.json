@@ -4,7 +4,7 @@
     "price": 29.90,
     "description": "Handgeknüpfte Herz-Ohrringe in Bordeaux und Senfgelb mit goldfarbenen Rautenanhängern und silberfarbenen Haken.",
     "imagePath": "/images/products/herzensfaden.png",
-    "etsyUrl": "https://www.etsy.com/de/listing/4638964864/handgemachte-makramee-ohrringe-in?sr_prefetch=1&pf_from=shop_home&ref=shop_home_active_1&logging_key=de70d72c5e7340f11710e8394deb927eb9652834%3A4638964864",
+    "etsyUrl": "https://michaelmakramee.etsy.com/de/listing/4638964864/handgemachte-makramee-ohrringe-in",
     "category": "Ohrringe"
   },
   {
@@ -12,7 +12,7 @@
     "price": 45.00,
     "description": "Handgeknüpfte Rauten-Ohrringe in Bordeaux mit sechs silberfarbenen Perlen und goldenem Blattanhänger pro Ohrring.",
     "imagePath": "/images/products/bordeauxblatt.png",
-    "etsyUrl": "https://www.etsy.com/de/listing/4648473092/makramee-ohrringe-bordeauxrot-mit-perlen",
+    "etsyUrl": "https://michaelmakramee.etsy.com/de/listing/4648473092/makramee-ohrringe-bordeauxrot-mit-perlen",
     "category": "Ohrringe"
   },
   {
@@ -20,7 +20,30 @@
   "price": 35.00,
   "description": "Handgeknüpfte Makramee-Ohrringe in Blau aus LINHASITA Nr. 707 mit dunkelgrüner Schmuckperle und silberfarbenen Ohrhaken. Ca. 5 cm lang.",
   "imagePath": "/images/products/blue-emerald.png",
-  "etsyUrl": "https://www.etsy.com/de/listing/4648519195/makramee-ohrringe-in-blau-mit-gruner",
+  "etsyUrl": "https://michaelmakramee.etsy.com/de/listing/4648519195/makramee-ohrringe-in-blau-mit-gruner",
   "category": "Ohrringe"
-}
+},{
+    "name": "Pink Blossom – Halskette",
+    "price": 24.90,
+    "description": "Handgeknüpfte Makramee-Halskette in kräftigem Pink und Neongelb aus LINHASITA Nr. 328 und Nr. 326 mit goldfarbenen Perlen und dekorativem Messinganhänger. Ca. 42 cm lang.",
+    "imagePath": "/images/products/pink-blossom-necklace.png",
+    "etsyUrl": "https://michaelmakramee.etsy.com/de/listing/4651533713/makramee-schmuckset-pink-und-neongelb",
+    "category": "Halsketten"
+  },
+  {
+    "name": "Pink Blossom – Ohrringe",
+    "price": 24.90,
+    "description": "Handgeknüpfte Makramee-Ohrringe in Pink und Neongelb aus LINHASITA Nr. 328 und Nr. 326 mit goldfarbenen Perlen und goldfarbenen Ohrhaken. 1 Paar.",
+    "imagePath": "/images/products/pink-blossom-earrings.png",
+    "etsyUrl": "",
+    "category": "Ohrringe"
+  },
+  {
+    "name": "Pink Blossom – Schmuckset",
+    "price": 44.90,
+    "description": "Handgeknüpftes Makramee-Schmuckset bestehend aus einer Halskette und einem Paar passenden Ohrringen in Pink und Neongelb. Mit goldfarbenen Perlen und dekorativem Messinganhänger.",
+    "imagePath": "/images/products/pink-blossom-set.png",
+    "etsyUrl": "",
+    "category": "Schmucksets"
+  }
 ]
