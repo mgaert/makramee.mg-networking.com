@@ -80,7 +80,7 @@ if (!app) {
 }
 
 app.innerHTML = `
-  <div class="announcement">Mit Liebe geknüpft, mit Sorgfalt verschickt <span>✳</span> Versandkostenfrei ab 60 €</div>
+  <div class="announcement">Mit Liebe geknüpft, mit Sorgfalt verschickt</div>
   <header class="site-header">
     <a class="brand" href="#" aria-label="Michaels Makramee-Atelier Startseite">
       <img class="brand-logo" src="/images/logo.png" alt="" />
